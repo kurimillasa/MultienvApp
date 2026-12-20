@@ -72,4 +72,12 @@ docker-compose up
 - Implement proper authentication
 - Use secure headers
 
+## Implementation
+Dockerfile:
 
+
+Execution Logs of docker-compose up:
+<img width="1457" height="711" alt="image" src="https://github.com/user-attachments/assets/7dcb69e5-9ef1-42e6-8c98-089c1b3bce56" />
+
+Status of Docker Images:
+<img width="1481" height="355" alt="image" src="https://github.com/user-attachments/assets/9bfa2f28-cb64-4c99-9a16-7a6101516fd1" />
