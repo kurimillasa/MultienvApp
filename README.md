@@ -97,3 +97,5 @@ Status of Docker Images:
 Execution Logs of docker-compose up:
 <img width="1506" height="751" alt="image" src="https://github.com/user-attachments/assets/a8203bb3-6f59-4822-99b5-6a37be3368b2" />
 
+<img width="1497" height="782" alt="image" src="https://github.com/user-attachments/assets/1ad5f00e-aedf-4477-b4ed-13e09da1a593" />
+
