@@ -1,0 +1,55 @@
+name: docker-ticket-app
+services:
+  backend-dev-service:
+    build:
+      context: ./backend/dev
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    mem_limit: 256m
+    cpus: 0.25
+    networks:
+      - docker_nw_ticket
+    depends_on:
+      - mongo
+
+  backend-prod-service:
+    build:
+      context: ./backend/prod
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
+    mem_limit: 256m
+    cpus: 0.25
+    networks:
+      - docker_nw_ticket
+    depends_on:
+      - mongo
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    networks:
+      - docker_nw_ticket
+    depends_on:
+      - backend-dev-service
+      - backend-prod-service
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodatavol:/data/db
+    networks:
+      - docker_nw_ticket
+
+volumes:
+  mongodatavol:
+
+networks:
+  docker_nw_ticket:
+    driver: bridge
